@@ -27,7 +27,7 @@ export default function Weather({ t, language }) {
   const fetchWeather = async (stateName, cityName, lang) => {
     setLoading(true);
     try {
-      const res = await fetch(`/api/weather/${stateName}/${cityName}?lang=${lang || 'en'}`);
+      const res = await fetch(apiUrl(`/api/weather/${stateName}/${cityName}?lang=${lang || 'en'}`));
       const json = await res.json();
       setData(json);
     } catch {

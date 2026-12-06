@@ -7,13 +7,15 @@ export default function Market({ t, language }) {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    setData(null);
-    setError(false);
-    fetch(`/api/market?lang=${language || 'en'}`)
-      .then((res) => res.json())
-      .then(setData)
-      .catch(() => setError(true));
-  }, [language]);
+  setData(null);
+  setError(false);
+
+  fetch(apiUrl(`/api/market?lang=${language || 'en'}`))
+    .then((res) => res.json())
+    .then(setData)
+    .catch(() => setError(true));
+}, [language]);
+
 
   const containerVariants = {
     hidden: { opacity: 0 },

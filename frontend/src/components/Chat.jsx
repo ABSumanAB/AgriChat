@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { apiUrl } from '../api';
+
 
 const SUGGESTIONS = [
   "What is the MSP of paddy?",
@@ -48,7 +50,7 @@ function Chat({ activeAgent, t, language, locale }) {
     setMessages((prev) => [...prev, { role: 'assistant', content: '', sources: [], agents_used: [] }]);
 
     try {
-      const response = await fetch('/api/chat', {
+      const response = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: messageText, language: language, session_id: getSessionId() })
@@ -164,7 +166,7 @@ function Chat({ activeAgent, t, language, locale }) {
         try {
           setQuery(prev => prev + (prev ? ' ' : '') + "⏳ Transcribing...");
           
-          const response = await fetch('/api/transcribe', {
+          const response = await fetch(apiUrl('/api/transcribe'), {
             method: 'POST',
             body: formData,
           });

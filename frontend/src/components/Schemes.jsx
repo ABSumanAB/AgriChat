@@ -9,7 +9,7 @@ export default function Schemes({ t, language }) {
   useEffect(() => {
     setData(null);
     setError(false);
-    fetch(`/api/schemes?lang=${language || 'en'}`)
+    fetch(apiUrl(`/api/schemes?lang=${language || 'en'}`))
       .then((res) => res.json())
       .then(setData)
       .catch(() => setError(true));

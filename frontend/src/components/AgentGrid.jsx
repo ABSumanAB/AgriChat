@@ -31,7 +31,7 @@ export default function AgentGrid({ t, language }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`/api/agents?lang=${language || 'en'}`)
+    fetch(apiUrl(`/api/agents?lang=${language || 'en'}`))
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
