@@ -2,6 +2,7 @@ import React from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Home, MessageSquare, Cloud, BarChart2, BookOpen, Scan } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function Layout({ t, language, setLanguage }) {
   const location = useLocation();

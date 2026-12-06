@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ScanLine, UploadCloud, AlertCircle, CheckCircle, Leaf } from 'lucide-react';
+import { apiUrl } from '../api';
 
 function Scanner({ t, language }) {
   const [dragging, setDragging] = useState(false);

@@ -1,21 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BarChart2, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { apiUrl } from '../api';
+
 
 export default function Market({ t, language }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(false);
 
   useEffect(() => {
-  setData(null);
-  setError(false);
+   setData(null);
+   setError(false);
 
-  fetch(apiUrl(`/api/market?lang=${language || 'en'}`))
-    .then((res) => res.json())
-    .then(setData)
-    .catch(() => setError(true));
-}, [language]);
-
+   fetch(apiUrl(`/api/market?lang=${language || 'en'}`))
+     .then((res) => res.json())
+     .then(setData)
+     .catch(() => setError(true));
+  }, [language]);
 
   const containerVariants = {
     hidden: { opacity: 0 },

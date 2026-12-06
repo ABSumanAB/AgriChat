@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { apiUrl } from '../api';
 
 const FALLBACK_AGENTS = [
   { id: 'crop_advisor', name: 'Crop Advisor', emoji: '🌾', descKey: 'agentDescCrop', description: 'Diseases, pests, remedies & cultivation' },

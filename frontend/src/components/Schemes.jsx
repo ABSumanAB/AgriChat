@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { BookOpen, ExternalLink, IndianRupee } from 'lucide-react';
+import { apiUrl } from '../api';
 
 export default function Schemes({ t, language }) {
   const [data, setData] = useState(null);

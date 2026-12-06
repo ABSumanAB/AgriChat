@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { apiUrl } from '../api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Cloud, MapPin, Droplets, Wind, AlertTriangle, Lightbulb } from 'lucide-react';
 
