@@ -14,6 +14,7 @@ Serves the React frontend static files in production.
 """
 
 import logging
+from whatsapp import router as whatsapp_router
 from pathlib import Path
 import os
 os.environ["OMP_NUM_THREADS"] = "1"
@@ -81,6 +82,7 @@ logger = structlog.get_logger(__name__)
 
 # Import the Multi-RAG engine
 from multi_rag import get_all_agents, stream_answer
+from whatsapp import router as whatsapp_router
 
 app = FastAPI(
     title="AgriMitra AI Pro",
@@ -88,6 +90,8 @@ app = FastAPI(
     version="2.0.0",
     lifespan=lifespan,
 )
+
+app.include_router(whatsapp_router)
 
 class RequestIdMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
