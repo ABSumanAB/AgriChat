@@ -362,6 +362,8 @@ async def receive_webhook(
 
         body = await request.json()
 
+        logger.info("[WEBHOOK DEBUG] Full incoming payload: %s",json.dumps(body, ensure_ascii=False))
+
         logger.info("[WEBHOOK RECEIVE] JSON parsed successfully")
 
         message_count = 0
@@ -371,6 +373,8 @@ async def receive_webhook(
             for change in entry.get("changes", []):
 
                 value = change.get("value", {})
+
+                logger.info("[WEBHOOK DEBUG] Message data: %s",json.dumps(value, ensure_ascii=False))
 
                 for message in value.get("messages", []):
 
